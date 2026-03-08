@@ -1,0 +1,27 @@
+name: ci-control-plane
+
+on:
+  push:
+    paths:
+      - "apps/control-plane/**"
+      - "packages/contracts/**"
+      - "pnpm-lock.yaml"
+      - "package.json"
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile=false
+      - run: pnpm --filter @magical/contracts build
+      - run: pnpm --filter @magical/control-plane typecheck
+      - run: pnpm --filter @magical/control-plane test

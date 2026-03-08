@@ -1,0 +1,17 @@
+node_modules
+.pnpm-store
+.dist
+dist
+.pytest_cache
+__pycache__
+.venv
+.env
+.env.local
+.env.*.local
+.next
+.claude
+.wrangler
+.dev.vars
+*.tsbuildinfo
+.DS_Store
+*.log

@@ -1,0 +1,16 @@
+name: ci-terraform
+
+on:
+  push:
+    paths:
+      - "infra/terraform/**"
+  pull_request:
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra/terraform init -backend=false
+      - run: terraform -chdir=infra/terraform validate

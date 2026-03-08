@@ -1,0 +1,16 @@
+name: ci-modal
+
+on:
+  push:
+    paths:
+      - "apps/modal-sandbox/**"
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync --project apps/modal-sandbox
+      - run: uv run --project apps/modal-sandbox python -m compileall apps/modal-sandbox/src

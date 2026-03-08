@@ -1,0 +1,16 @@
+{
+  "name": "@magical/codex-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "npx codex app-server generate-ts --out src/generated",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo 'lint: not configured for codex-protocol'",
+    "test": "echo 'no tests for codex-protocol'"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
