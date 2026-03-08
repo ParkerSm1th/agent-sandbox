@@ -1,0 +1,25 @@
+{
+  "name": "@magical/control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "lint": "echo 'lint: not configured for control-plane'"
+  },
+  "dependencies": {
+    "@magical/contracts": "workspace:*",
+    "hono": "^4.6.14",
+    "jose": "^5.9.6",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.5.41",
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "vitest": "^2.1.8",
+    "wrangler": "^3.101.0"
+  }
+}

@@ -1,0 +1,16 @@
+name = "magical-control-plane"
+main = "src/index.ts"
+compatibility_date = "2025-02-20"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "magical-agent"
+database_id = "replace-with-d1-database-id"
+
+[[durable_objects.bindings]]
+name = "SESSION_DO"
+class_name = "SessionDurableObject"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["SessionDurableObject"]
